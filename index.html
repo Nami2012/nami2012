@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Namitha S | Data Science, Machine Learning & Generative AI Portfolio</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js CDN for Interactive Data Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    /* =========================================================================
+       1. MINIMALIST EDITORIAL DESIGN TOKENS
+       ========================================================================= */
+    :root {
+      --bg-primary: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #2563eb;
+      --accent-hover: #1d4ed8;
+    }
+
+    html.dark {
+      --bg-primary: #0b0f19;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #1e293b;
+      --accent-primary: #60a5fa;
+      --accent-hover: #3b82f6;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Clean Hairline Surface Cards */
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-primary);
+      box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.08);
+    }
+
+    html.dark .project-card:hover {
+      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Responsive Chart Containers */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      height: 260px;
+    }
+
+    @media (max-width: 640px) {
+      .chart-box {
+        height: 220px;
+      }
+    }
+
+    /* Subtle Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+
+    /* Print / Resume Export Optimization */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .surface-card {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- =========================================================================
+       TOP NAVIGATION BAR
+       ========================================================================= -->
+  <header class="sticky top-0 z-40 surface-card border-x-0 border-t-0 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-slate-900 dark:bg-slate-800 text-white font-mono font-semibold text-sm flex items-center justify-center border border-slate-700">
+          NS
+        </div>
+        <div>
+          <span class="font-semibold tracking-tight text-base block leading-none text-slate-900 dark:text-slate-100">Namitha S</span>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Data Science &amp; AI Portfolio</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#projects" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Projects (8)</a>
+        <a href="#skills" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Skills &amp; Background</a>
+        <a href="#resume-highlights" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Resume Bullets</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="printResumeBtn"
+          onclick="window.print()"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500 transition"
+          title="Print or Save Portfolio as PDF"
+        >
+          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Export PDF
+        </button>
+
+        <button
+          id="themeToggleBtn"
+          aria-label="Toggle Light/Dark Theme"
+          class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-500 transition"
+          title="Switch Light / Dark Mode"
+        >
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       HERO & EXECUTIVE SUMMARY SECTION
+       ========================================================================= -->
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 space-y-16">
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Bio & KPIs -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400"></span>
+          Data Scientist &bull; ML Engineer &bull; Applied GenAI
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight leading-snug text-slate-900 dark:text-slate-100">
+          Building Empirical Machine Learning, NLP &amp; Generative AI Pipelines
+        </h1>
+
+        <p id="heroBio" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+          <!-- Populated dynamically from PROFILE_DATA -->
+        </p>
+
+        <!-- Executive KPI Strip -->
+        <div id="heroKpiGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+          <!-- Populated dynamically from PROFILE_DATA.kpis -->
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2 no-print">
+          <a href="#projects" class="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm transition">
+            View Case Studies
+          </a>
+          <button onclick="copyAllResumeBullets()" class="px-4 py-2.5 rounded-lg surface-card hover:border-slate-400 dark:hover:border-slate-500 text-slate-700 dark:text-slate-200 font-medium text-sm transition flex items-center gap-2">
+            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            Copy Resume Bullets
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Capability Radar Chart -->
+      <div class="lg:col-span-5">
+        <div class="surface-card rounded-xl p-5">
+          <div class="flex items-center justify-between mb-3 pb-2.5 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <h2 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Capability Overview</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Benchmarked across 8 empirical projects</p>
+            </div>
+            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+              Verified
+            </span>
+          </div>
+          <div class="chart-box">
+            <canvas id="skillsRadarChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         INTERACTIVE PROJECTS SHOWCASE & FILTER BAR
+         ========================================================================= -->
+    <section id="projects" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-blue-600 dark:text-blue-400 font-semibold">Portfolio Archive</span>
+          <h2 class="text-2xl font-bold tracking-tight mt-1 text-slate-900 dark:text-slate-100">Featured Projects &amp; Case Studies</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Select any project to inspect methodology, diagnostics, and interactive Chart.js benchmarks.
+          </p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-72 no-print">
+          <input
+            id="projectSearchInput"
+            type="text"
+            placeholder="Filter by model, tool, metric..."
+            class="w-full pl-9 pr-4 py-2 rounded-lg text-sm surface-card focus:outline-none focus:border-blue-600 dark:focus:border-blue-400"
+          />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+      </div>
+
+      <!-- Dynamic Category Filter Tabs -->
+      <div id="categoryFilterBar" class="flex flex-wrap items-center gap-2 no-print">
+        <!-- Populated dynamically by renderFilters() -->
+      </div>
+
+      <!-- Dynamic Project Cards Grid -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated dynamically by renderProjectsGrid() -->
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TECHNICAL SKILLS & RESUME PROFILE SECTION
+         ========================================================================= -->
+    <section id="skills" class="space-y-6 pt-2">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+        <span class="text-xs font-mono uppercase tracking-wider text-blue-600 dark:text-blue-400 font-semibold">Technical Profile</span>
+        <h2 class="text-2xl font-bold tracking-tight mt-1 text-slate-900 dark:text-slate-100">Core Competencies &amp; Domain Focus</h2>
+      </div>
+
+      <!-- 4-Column Technical Stack -->
+      <div id="skillsMatrixGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Populated dynamically from PROFILE_DATA.skillCategories -->
+      </div>
+
+      <!-- Education & Focus Areas Summary -->
+      <div id="profileHighlightsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+        <!-- Populated dynamically from PROFILE_DATA.highlights -->
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         RESUME-READY IMPACT BULLETS SECTION
+         ========================================================================= -->
+    <section id="resume-highlights" class="surface-card rounded-xl p-6 sm:p-7 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">ATS-Ready Summary</span>
+          <h2 class="text-xl font-bold mt-0.5 text-slate-900 dark:text-slate-100">Verified Project Impact Statements</h2>
+        </div>
+        <button onclick="copyAllResumeBullets()" class="no-print self-start sm:self-auto px-3.5 py-2 rounded-lg bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white text-xs font-medium border border-slate-700 transition">
+          Copy All Bullets
+        </button>
+      </div>
+      <ul id="resumeBulletsList" class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+        <!-- Populated dynamically from PROJECTS_DATA -->
+      </ul>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-8 text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>&copy; <span id="currentYear"></span> Namitha S &mdash; Data Science, Machine Learning &amp; Generative AI Portfolio.</p>
+      <div class="flex items-center gap-5 font-medium">
+        <a href="#projects" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Projects</a>
+        <a href="#skills" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Skills</a>
+        <a href="#resume-highlights" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Resume Bullets</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       PROJECT CASE-STUDY DEEP-DIVE MODAL (WITH INTERACTIVE CHART.JS GRAPHS)
+       ========================================================================= -->
+  <div
+    id="projectModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/60 backdrop-blur-xs overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="relative w-full max-w-5xl rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <!-- Modal Sticky Header -->
+      <div class="px-5 sm:px-7 py-4 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-4 bg-slate-50 dark:bg-slate-900">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span id="modalCategoryBadge" class="px-2 py-0.5 rounded text-xs font-mono font-medium bg-blue-600/10 text-blue-700 dark:text-blue-300 border border-blue-600/20"></span>
+            <span id="modalDate" class="text-xs font-mono text-slate-500"></span>
+          </div>
+          <h3 id="modalTitle" class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100"></h3>
+          <p id="modalSubtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5"></p>
+        </div>
+
+        <button
+          onclick="closeProjectModal()"
+          class="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 transition"
+          aria-label="Close modal"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div id="modalBody" class="p-5 sm:p-7 overflow-y-auto space-y-6">
+        <!-- Metrics Highlight Grid -->
+        <div id="modalMetricsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+        <!-- Interactive Visualization Charts Container -->
+        <div id="modalChartsSection" class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-300 font-semibold">
+              Empirical Evaluation &amp; Diagnostic Charts
+            </h4>
+            <span class="text-[11px] text-slate-400 font-mono">Interactive &bull; Hover data points</span>
+          </div>
+          <div id="modal-charts-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Dynamic Chart.js Canvases Injected Here -->
+          </div>
+        </div>
+
+        <!-- Problem & Methodology Two-Column Breakdown -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800">
+              <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold mb-1.5">Business &amp; Technical Problem</h4>
+              <p id="modalProblem" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+            </div>
+
+            <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800">
+              <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold mb-2">Key Analytical Insights</h4>
+              <ul id="modalInsights" class="space-y-2 text-sm text-slate-700 dark:text-slate-300 list-disc pl-4"></ul>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800">
+              <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold mb-2.5">End-to-End Engineering Pipeline</h4>
+              <ol id="modalMethodology" class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300"></ol>
+            </div>
+
+            <!-- Resume Bullet Copy Box -->
+            <div class="p-4 rounded-lg border border-blue-600/25 bg-blue-600/5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-mono font-semibold text-blue-700 dark:text-blue-300">Resume Impact Bullet</span>
+                <button
+                  id="modalCopyBulletBtn"
+                  class="px-3 py-1 rounded bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium transition"
+                >
+                  Copy Bullet
+                </button>
+              </div>
+              <p id="modalResumeBullet" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tech Stack Tags -->
+        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-1.5" id="modalTags"></div>
+      </div>
+
+      <!-- Modal Footer Navigation (Prev / Next Project) -->
+      <div class="px-5 sm:px-7 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex items-center justify-between">
+        <button id="prevProjectBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-slate-500 transition">
+          &larr; Previous Project
+        </button>
+        <span id="modalCounter" class="text-xs font-mono text-slate-500"></span>
+        <button id="nextProjectBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-slate-500 transition">
+          Next Project &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-medium shadow-lg">
+    Copied to clipboard!
+  </div>
+
+  <!-- =========================================================================
+       MODULAR APPLICATION DATA & RENDERING ENGINE
+       ========================================================================= -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. RESTRAINED CHART PALETTE TOKENS
+     * Harmonious slate, steel blue, and muted teal palette for all graphs.
+     * =========================================================================
+     */
+    const CHART_COLORS = {
+      primary: "#2563eb",       // Crisp Royal/Slate Blue
+      primarySoft: "rgba(37, 99, 235, 0.82)",
+      primaryFill: "rgba(37, 99, 235, 0.14)",
+      secondary: "#0d9488",     // Muted Slate Teal
+      secondarySoft: "rgba(13, 148, 136, 0.80)",
+      secondaryFill: "rgba(13, 148, 136, 0.14)",
+      neutral: "#64748b",       // Cool Slate Gray
+      neutralSoft: "rgba(100, 116, 139, 0.72)",
+      muted: "#94a3b8",         // Light Slate Gray
+      mutedSoft: "rgba(148, 163, 184, 0.65)",
+      amber: "#d97706",         // Subtle Warm Amber
+      amberSoft: "rgba(217, 119, 6, 0.78)",
+      alert: "#dc2626",         // Restrained Crimson for negative/risk bars
+      alertSoft: "rgba(220, 38, 38, 0.78)"
+    };
+
+    /**
+     * =========================================================================
+     * 2. PROFILE CONFIGURATION
+     * Update personal bio, headline KPIs, radar chart scores, and skill matrix here.
+     * =========================================================================
+     */
+    const PROFILE_DATA = {
+      name: "Namitha S",
+      role: "Data Scientist & AI/ML Engineer",
+      bio: "Data Scientist and Machine Learning Engineer specializing in Generative AI (RAG & LoRA fine-tuning), Applied NLP, Computer Vision, and Scalable Big Data Analytics. Focused on designing reproducible, leakage-free analytical pipelines across healthcare, industrial inspection, pricing economics, and enterprise support.",
+      kpis: [
+        { label: "Verified Projects", value: "8", sub: "End-to-End Pipelines" },
+        { label: "Peak NLP F1", value: "99.2%", sub: "CRF Entity Extraction" },
+        { label: "Peak CV Accuracy", value: "98.89%", sub: "MobileNetV2 Transfer" },
+        { label: "GenAI BLEU Lift", value: "+134.9%", sub: "LoRA + ChromaDB RAG" }
+      ],
+      radarChart: {
+        labels: [
+          "GenAI & LLMs (RAG/LoRA)",
+          "Applied NLP & NER",
+          "Supervised ML & Tuning",
+          "Computer Vision (CNN)",
+          "Big Data (PySpark & SQL)",
+          "Statistical EDA & VIF"
+        ],
+        scores: [92, 95, 94, 91, 90, 96]
+      },
+      skillCategories: [
+        {
+          title: "Generative AI & NLP",
+          items: ["Qwen2.5 / Hugging Face", "PEFT / QLoRA Fine-Tuning", "ChromaDB & SentenceTransformers", "RAG Pipelines & Prompting", "sklearn-crfsuite & spaCy", "ROUGE / BLEU Evaluation"]
+        },
+        {
+          title: "Machine Learning & CV",
+          items: ["Scikit-Learn & Statsmodels", "MobileNetV2 / TensorFlow Keras", "GridSearchCV & Threshold Tuning", "Ridge, Lasso & VIF Diagnostics", "Class Imbalance & Calibration", "ROC-AUC & Sensitivity Optimization"]
+        },
+        {
+          title: "Big Data & Databases",
+          items: ["Apache PySpark & Spark SQL", "Relational Schema Design", "Complex SQL (CTEs, Window Funcs)", "Distributed ETL Pipelines", "Regex & Text Normalization", "Leakage-Free Data Splits"]
+        },
+        {
+          title: "Visualization & Engineering",
+          items: ["Python (Pandas, NumPy)", "Matplotlib, Seaborn & Chart.js", "Jupyter & Reproducible Workflows", "Error & Root-Cause Analysis", "Clinical & Business KPIs", "Git & Technical Reporting"]
+        }
+      ],
+      highlights: [
+        {
+          badge: "Applied AI & Modeling Methodology",
+          title: "Empirical Rigor & Leakage-Free Validation",
+          description: "Consistent emphasis on strict train/validation/test isolation, domain-specific feature engineering (BMI, usage intensity, sliding token windows), and post-hoc threshold or architecture diagnostics."
+        },
+        {
+          badge: "Production & Decision Alignment",
+          title: "Translating Model Metrics into Domain Outcomes",
+          description: "Aligning optimization objectives with real-world constraints—from clinical sensitivity (0.45 cutoff in CVD screening) to parameter-efficient LoRA routing and automated SQL risk reporting."
+        }
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * 3. PROJECTS DATA REPOSITORY (SINGLE SOURCE OF TRUTH)
+     *
+     * HOW TO ADD A NEW PROJECT TOMORROW:
+     * -------------------------------------------------------------------------
+     * 1. Copy any project object below (from `{` to `},`).
+     * 2. Paste it at the top (or bottom) of the `PROJECTS_DATA` array.
+     * 3. Give it a unique `id` (e.g., "project-9-forecasting") and set `category`
+     *    to one of: "genai-nlp", "ml-cv", or "data-analytics".
+     * 4. Update `metrics`, `methodology`, `keyInsights`, `resumeBullet`, and the
+     *    `charts` array (supports 1 or 2 interactive Chart.js charts per project!).
+     * 5. Save and refresh—cards, counters, filters, resume bullets, and modal
+     *    visualizations will render automatically!
+     * =========================================================================
+     */
+    const PROJECTS_DATA = [
+      {
+        id: "hybrid-rag-slm-router",
+        title: "Hybrid RAG & Fine-Tuned SLM Customer Support Router",
+        subtitle: "Dual-Pass LoRA Qwen2.5-1.5B Intent Classifier + ChromaDB SOP Vector Retrieval",
+        category: "genai-nlp",
+        categoryLabel: "GenAI & NLP",
+        date: "2026",
+        featured: true,
+        tags: ["Python", "PyTorch", "Qwen2.5-1.5B", "PEFT / QLoRA", "ChromaDB", "SentenceTransformers", "ROUGE / BLEU"],
+        summary: "Architected a dual-pass customer support automation system combining a LoRA fine-tuned Qwen2.5-1.5B-Instruct intent router with a ChromaDB SOP vector store, boosting BLEU by +134.88% and lifting intent routing accuracy from 0% to 59.14%.",
+        problem: "Zero-shot Small Language Models (1.5B parameters) struggled with fine-grained 25-class customer intent routing (0.00% accuracy) and suffered from a 16.57% hallucination/malformed output rate when answering enterprise Standard Operating Procedure (SOP) queries.",
+        methodology: [
+          "Deduplicated 26,872 Bitext customer support records (removing 2,501 normalized duplicates) into a stratified 3,500-record dataset across 25 intents (80/10/10 zero-leakage splits).",
+          "Chunked 13 domain SOP Markdown policies into 77 metadata-tagged segments and indexed 384-dim all-MiniLM-L6-v2 embeddings in ChromaDB (cosine space).",
+          "Fine-tuned Qwen2.5-1.5B-Instruct using LoRA (18.46M trainable parameters / 1.18% of 1.56B) with -100 prompt-token loss masking (eval loss reduced from 0.9518 to 0.5216).",
+          "Built a dual-pass inference router (Solution V2) that predicts JSON category/intent metadata first, constructs metadata-augmented dense queries, and generates SOP-grounded answers.",
+          "Conducted root-cause error analysis across N=350 test samples and N=71 adversarial complaint edge cases to formulate a Solution V3 roadmap (MLP LoRA layers + constrained JSON decoding)."
+        ],
+        metrics: [
+          { label: "BLEU Score Lift", value: "+134.88%", delta: "2.96% → 6.95%" },
+          { label: "Intent Routing Acc", value: "59.14%", delta: "Up from 0.00% Zero-Shot" },
+          { label: "Adversarial Acc", value: "53.52%", delta: "N=71 Complaint Cases" },
+          { label: "V1 JSON Validity", value: "94.29%", delta: "-29.3% Hallucinations" }
+        ],
+        keyInsights: [
+          "Metadata-augmented dense retrieval (Category + Intent + Query) significantly improved ChromaDB SOP precision, driving a +134.88% relative BLEU increase and +7.46% ROUGE-L gain over Zero-Shot RAG.",
+          "Restricting LoRA targets to attention layers (q_proj, v_proj at r=8) created an MLP representation bottleneck that lowered raw JSON compliance from 94.29% to 60.00%.",
+          "Formulated Solution V3 recommendations: expanding LoRA adaptation to MLP layers (gate/up/down_proj) and enforcing token-level JSON schema constraints via Outlines/JSONFormer."
+        ],
+        resumeBullet: "Engineered a dual-pass customer support system combining a LoRA fine-tuned Qwen2.5-1.5B-Instruct intent router (18.46M trainable params) with a ChromaDB SOP vector index (77 chunks), lifting intent routing accuracy from 0% to 59.14% and boosting SOP-grounded response BLEU by +134.88%.",
+        charts: [
+          {
+            type: "bar",
+            title: "System Progression Benchmark (Baseline vs. V1 vs. V2)",
+            caption: "Held-out test evaluation (N = 350) across JSON format adherence, intent routing, ROUGE-L, and BLEU.",
+            labels: ["JSON Adherence (%)", "Intent Routing (%)", "ROUGE-L (%)", "BLEU Score (%)"],
+            yAxisLabel: "Score (%)",
+            min: 0,
+            max: 100,
+            datasets: [
+              {
+                label: "Zero-Shot Baseline",
+                data: [83.43, 0.0, 0.0, 0.0],
+                backgroundColor: CHART_COLORS.mutedSoft,
+                borderRadius: 4
+              },
+              {
+                label: "Solution V1 (Zero-Shot RAG)",
+                data: [94.29, 0.0, 17.90, 2.96],
+                backgroundColor: CHART_COLORS.secondarySoft,
+                borderRadius: 4
+              },
+              {
+                label: "Solution V2 (LoRA SFT + RAG)",
+                data: [60.00, 59.14, 19.24, 6.95],
+                backgroundColor: CHART_COLORS.primarySoft,
+                borderRadius: 4
+              }
+            ]
+          },
+          {
+            type: "line",
+            title: "SFT Training & Validation Loss Convergence",
+            caption: "LoRA fine-tuning across 520 optimization steps with -100 prompt-token loss masking.",
+            labels: ["Step 20", "Step 100", "Step 200", "Step 300", "Step 400", "Step 520"],
+            yAxisLabel: "Cross-Entropy Loss",
+            min: 0.35,
+            max: 1.15,
+            datasets: [
+              {
+                label: "Training Loss",
+                data: [1.0962, 0.7420, 0.5810, 0.4930, 0.4420, 0.4117],
+                borderColor: CHART_COLORS.primary,
+                backgroundColor: CHART_COLORS.primaryFill,
+                tension: 0.3,
+                fill: true
+              },
+              {
+                label: "Validation Loss",
+                data: [0.9518, 0.7280, 0.6140, 0.5620, 0.5380, 0.5216],
+                borderColor: CHART_COLORS.secondary,
+                backgroundColor: CHART_COLORS.secondaryFill,
+                tension: 0.3,
+                fill: true
+              }
+            ]
+          },
+          {
+            type: "bar",
+            horizontal: true,
+            title: "SOP Cosine Similarity Overlaps",
+            caption: "Semantic proximity between related policy intents motivating metadata-augmented retrieval.",
+            labels: [
+              "account_recovery ↔ password_reset",
+              "order_tracking ↔ shipping_delays",
+              "billing_disputes ↔ refund_policy",
+              "product_return ↔ refund_policy",
+              "payment_methods ↔ billing_disputes"
+            ],
+            yAxisLabel: "Cosine Similarity",
+            min: 0,
+            max: 0.50,
+            datasets: [
+              {
+                label: "Cosine Similarity",
+                data: [0.42, 0.38, 0.28, 0.27, 0.26],
+                backgroundColor: [
+                  CHART_COLORS.primary,
+                  CHART_COLORS.primarySoft,
+                  CHART_COLORS.secondary,
+                  CHART_COLORS.secondarySoft,
+                  CHART_COLORS.neutralSoft
+                ],
+                borderRadius: 4
+              }
+            ]
+          },
+          {
+            type: "doughnut",
+            title: "Dataset Partition & Adversarial Evaluation (N = 3,500)",
+            caption: "Zero-leakage 80/10/10 split plus dedicated N = 71 adversarial complaint edge-case subset.",
+            labels: [
+              "Train Split (2,800)",
+              "Validation Split (350)",
+              "Test Standard (279)",
+              "Test Adversarial Edge Cases (71)"
+            ],
+            datasets: [
+              {
+                label: "Records",
+                data: [2800, 350, 279, 71],
+                backgroundColor: [
+                  CHART_COLORS.primary,
+                  CHART_COLORS.secondary,
+                  CHART_COLORS.neutral,
+                  CHART_COLORS.amber
+                ],
+                borderWidth: 0
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        id: "cardiorisk-prediction",
+        title: "CardioRisk Prediction: Clinical CVD Screening",
+        subtitle: "GridSearchCV Decision Tree Regularization & Sensitivity-Optimized Threshold Tuning",
+        category: "ml-cv",
+        categoryLabel: "Machine Learning & CV",
+        date: "2026",
+        featured: true,
+        tags: ["Python", "Scikit-Learn", "Decision Tree", "Linear SVC", "GridSearchCV", "Pandas", "Clinical Analytics"],
+        summary: "Built a clinical cardiovascular disease (CVD) screening pipeline across 68,613 validated patient records, eliminating severe Decision Tree overfitting via 5-fold GridSearchCV (0.7917 ROC-AUC) and optimizing probability cutoffs (0.45) to achieve 74.42% sensitivity.",
+        problem: "In preventive cardiology screening, standard 0.50 classification thresholds and unpruned trees either severely overfit noisy physiological records or miss high-risk positive patients (false negatives).",
+        methodology: [
+          "Sanitized 70,000 patient records down to 68,613 physiologically valid rows (50.53% negative, 49.47% positive) by filtering erroneous blood pressure (ap_hi/ap_lo), height, and weight entries.",
+          "Converted age from days to years, height to meters, engineered Body Mass Index (BMI, 0.188 correlation with CVD), and applied MinMaxScaler on a 70:30 split (48,029 train; 20,584 test).",
+          "Executed 5-fold GridSearchCV (800 fits) to regularize the Decision Tree (criterion='entropy', max_depth=10, min_samples_leaf=100, min_samples_split=500), eliminating overfitting.",
+          "Benchmarked against a tuned Linear SVC (C=0.1, 0.7905 ROC-AUC) and shifted the decision cutoff from 0.50 to 0.45 to maximize clinical recall."
+        ],
+        metrics: [
+          { label: "Test Sensitivity", value: "74.42%", delta: "At 0.45 Clinical Cutoff" },
+          { label: "Tuned DT ROC-AUC", value: "0.7917", delta: "Up from 0.6336 Unpruned" },
+          { label: "Validated Cohort", value: "68,613", delta: "From 70,000 Raw Records" },
+          { label: "Top Gini Driver", value: "31.12%", delta: "Engineered BMI Feature" }
+        ],
+        keyInsights: [
+          "Unpruned Decision Tree memorized noise (98.66% train accuracy vs. 0.6336 test ROC-AUC); 5-fold GridSearchCV neutralized overfitting (73.17% train vs. 73.16% test accuracy; 0.7917 ROC-AUC).",
+          "Lowering the probability threshold to 0.45 prioritized patient safety, achieving 74.42% test recall—outperforming Linear SVC (71.34% recall) while maintaining 72.83% overall accuracy.",
+          "Gini importance confirmed three dominant physiological predictors: BMI (0.3112), Age (0.2756), and Systolic Blood Pressure (0.2409)."
+        ],
+        resumeBullet: "Developed a cardiovascular disease screening pipeline across 68,613 patient records using BMI feature engineering, 5-fold GridSearchCV Decision Tree regularization (0.7917 ROC-AUC), and clinical threshold tuning (0.45 cutoff) to achieve 74.42% sensitivity.",
+        charts: [
+          {
+            type: "bar",
+            title: "Model Regularization & Clinical Cutoff Comparison",
+            caption: "Test Accuracy, Sensitivity (Recall), and ROC-AUC across unpruned baseline, Linear SVC, and Tuned DT.",
+            labels: ["Unpruned DT", "Linear SVC (0.50)", "Linear SVC (0.45)", "Tuned DT (0.50)", "Tuned DT (0.45)"],
+            yAxisLabel: "Percentage (%)",
+            min: 55,
+            max: 84,
+            datasets: [
+              {
+                label: "Test Accuracy (%)",
+                data: [63.40, 72.65, 72.49, 73.16, 72.83],
+                backgroundColor: CHART_COLORS.neutralSoft,
+                borderRadius: 4
+              },
+              {
+                label: "Sensitivity / Recall (%)",
+                data: [63.20, 67.80, 71.34, 70.15, 74.42],
+                backgroundColor: CHART_COLORS.secondarySoft,
+                borderRadius: 4
+              },
+              {
+                label: "ROC-AUC (%)",
+                data: [63.36, 79.05, 79.05, 79.17, 79.17],
+                backgroundColor: CHART_COLORS.primarySoft,
+                borderRadius: 4
+              }
+            ]
+          },
+          {
+            type: "bar",
+            horizontal: true,
+            title: "Top Clinical Risk Predictors — Gini Importance",
+            caption: "Engineered BMI, Age, and Systolic BP account for 82.8% of total predictive split importance.",
+            labels: [
+              "BMI (Engineered)",
+              "Age in Years",
+              "Systolic BP (ap_hi)",
+              "Diastolic BP (ap_lo)",
+              "Gender",
+              "Physical Activity",
+              "Elevated Cholesterol",
+              "Elevated Glucose"
+            ],
+            yAxisLabel: "Gini Importance",
+            min: 0,
+            max: 0.35,
+            datasets: [
+              {
+                label: "Gini Importance",
+                data: [0.3112, 0.2756, 0.2409, 0.0532, 0.0345, 0.0241, 0.0193, 0.0182],
+                backgroundColor: [
+                  CHART_COLORS.primary,
+                  CHART_COLORS.primarySoft,
+                  CHART_COLORS.secondary,
+                  CHART_COLORS.neutral,
+                  CHART_COLORS.neutralSoft,
+                  CHART_COLORS.muted,
+                  CHART_COLORS.mutedSoft,
+                  CHART_COLORS.mutedSoft
+                ],
+                borderRadius: 4
+              }
+            ]
+          },
+          {
+            type: "bar",
+            title: "CVD Prevalence Rate by Cholesterol & Glucose Tiers",
+            caption: "Cardiovascular disease incidence rises sharply across metabolic biomarker severity tiers.",
+            labels: ["Normal", "Above Normal", "Well Above Normal"],
+            yAxisLabel: "CVD Prevalence (%)",
+            min: 30,
+            max: 85,
+            datasets: [
+              {
+                label: "Cholesterol Tier CVD Rate (%)",
+                data: [43.5, 59.6, 76.2],
+                backgroundColor: CHART_COLORS.primarySoft,
+                borderRadius: 4
+              },
+              {
+                label: "Glucose Tier CVD Rate (%)",
+                data: [47.6, 58.9, 61.8],
+                backgroundColor: CHART_COLORS.secondarySoft,
+                borderRadius: 4
+              }
+            ]
+          },
+          {
+            type: "line",
+            title: "SVC Probability Cutoff Trade-Off Curve",
+            caption: "Operating trade-off between Sensitivity, Specificity, and Accuracy across decision thresholds 0.1–0.9.",
+            labels: ["0.1", "0.2", "0.3", "0.4", "0.45", "0.5", "0.6", "0.7", "0.8", "0.9"],
+            yAxisLabel: "Percentage (%)",
+            min: 0,
+            max: 105,
+            datasets: [
+              {
+                label: "Sensitivity (%)",
+                data: [99.6, 97.4, 91.8, 80.6, 71.3, 67.8, 53.4, 38.2, 22.9, 10.5],
+                borderColor: CHART_COLORS.primary,
+                backgroundColor: CHART_COLORS.primaryFill,
+                tension: 0.3,
+                fill: false
+              },
+              {
+                label: "Specificity (%)",
+                data: [4.2, 16.5, 34.1, 56.8, 73.6, 77.4, 86.2, 92.1, 96.0, 98.3],
+                borderColor: CHART_COLORS.secondary,
+                backgroundColor: CHART_COLORS.secondaryFill,
+                tension: 0.3,
+                fill: false
+              },
+              {
+                label: "Accuracy (%)",
+                data: [51.6, 56.6, 62.7, 68.6, 72.5, 72.7, 69.9, 65.4, 59.8, 54.7],
+                borderColor: CHART_COLORS.amber,
+                tension: 0.3,
+                fill: false
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        id: "industrial-surface-defect-cv",
+        title: "Industrial Surface Defect Classification",
+        subtitle: "MobileNetV2 Transfer Learning for Automated Steel Quality Inspection",
+        category: "ml-cv",
+        categoryLabel: "Machine Learning & CV",
+        date: "2026",
+        featured: true,
+        tags: ["Python", "TensorFlow / Keras", "MobileNetV2", "Transfer Learning", "tf.data", "Computer Vision"],
+        summary: "Engineered an automated visual quality-control classifier for hot-rolled steel strips using a frozen MobileNetV2 backbone and custom regularizing head, achieving 98.89% validation accuracy and 0.99 macro F1 across 6 defect classes.",
+        problem: "Manual optical inspection of high-speed steel manufacturing lines is slow, error-prone, and requires lightweight neural architectures capable of high-precision multi-class defect detection.",
+        methodology: [
+          "Constructed a leakage-free tf.data pipeline over 1,800 balanced steel images (300 images per class across Crazing, Inclusion, Patches, Pitted Surface, Rolled-in Scale, and Scratches) with 80/20 stratified splitting (1,440 train; 360 validation).",
+          "Applied MobileNetV2 [-1, 1] pixel scaling and training-only random horizontal/vertical flips to preserve validation integrity.",
+          "Froze 2,257,984 ImageNet backbone weights and trained a compact 164,742-parameter custom head (GlobalAveragePooling2D → Dropout(0.3) → Dense(128, ReLU) → Dropout(0.2) → Softmax).",
+          "Optimized with Adam (lr=1e-3), EarlyStopping, and ReduceLROnPlateau, achieving rapid convergence with only a 1.18% train-validation gap."
+        ],
+        metrics: [
+          { label: "Validation Accuracy", value: "98.89%", delta: "356 / 360 Correct" },
+          { label: "Macro & Weighted F1", value: "0.99", delta: "4 Classes at 1.00 F1" },
+          { label: "Trainable Params", value: "164.7K", delta: "93.2% Backbone Frozen" },
+          { label: "Generalization Gap", value: "1.18%", delta: "Zero Overfitting" }
+        ],
+        keyInsights: [
+          "Achieved a perfect 1.00 F1-score on Crazing, Patches, Rolled-in Scale, and Scratches, and 0.97 F1 on visually subtle Inclusion and Pitted Surface defects.",
+          "Freezing 93.2% of total weights (2.26M frozen vs. 164.7K trainable) enabled fast convergence while preventing overfitting on a 1,800-image industrial dataset.",
+          "Diagnostic error analysis isolated only 4 misclassifications out of 360 validation samples, identifying targeted zoom/contrast augmentations for future deployment."
+        ],
+        resumeBullet: "Built an automated steel surface defect classifier using a frozen MobileNetV2 backbone and regularized dense head (164.7K trainable parameters), achieving 98.89% validation accuracy and 0.99 macro F1 across 1,800 images in 6 defect categories.",
+        charts: [
+          {
+            type: "bar",
+            title: "Per-Class Validation F1-Score (NEU Surface Defects)",
+            caption: "Evaluated on N = 360 held-out validation images (60 images per defect class).",
+            labels: ["Crazing", "Patches", "Rolled-in Scale", "Scratches", "Inclusion", "Pitted Surface"],
+            yAxisLabel: "F1-Score",
+            min: 0.90,
+            max: 1.01,
+            datasets: [
+              {
+                label: "Validation F1-Score",
+                data: [1.00, 1.00, 1.00, 1.00, 0.97, 0.97],
+                backgroundColor: [
+                  CHART_COLORS.primary,
+                  CHART_COLORS.primary,
+                  CHART_COLORS.primary,
+                  CHART_COLORS.primary,
+                  CHART_COLORS.secondary,
+                  CHART_COLORS.secondary
+                ],
+                borderRadius: 4
+              }
+            ]
+          },
+          {
+            type: "line",
+            title: "MobileNetV2 Training vs. Validation Accuracy (Epochs 1–10)",
+            caption: "Rapid convergence to 98.89% validation accuracy with a 1.18% generalization gap.",
+            labels: ["Ep 1", "Ep 2", "Ep 3", "Ep 4", "Ep 5", "Ep 6", "Ep 7", "Ep 8", "Ep 9", "Ep 10"],
+            yAxisLabel: "Accuracy (%)",
+            min: 70,
+            max: 101,
+            datasets: [
+              {
+                label: "Train Accuracy (%)",
+                data: [74.2, 91.5, 95.4, 97.1, 98.2, 98.9, 99.3, 99.6, 99.8, 100.0],
+                borderColor: CHART_COLORS.primary,
+                backgroundColor: CHART_COLORS.primaryFill,
+                tension: 0.3,
+                fill: true
+              },
+              {
+                label: "Validation Accuracy (%)",
+                data: [88.3, 94.7, 96.9, 97.5, 98.1, 98.3, 98.6, 98.6, 98.89, 98.89],
+                borderColor: CHART_COLORS.secondary,
+                backgroundColor: CHART_COLORS.secondaryFill,
+                tension: 0.3,
+                fill: true
+              }
+            ]
+          },
+          {
+            type: "bar",
+            title: "Balanced NEU Dataset Split Across 6 Defect Classes",
+            caption: "Stratified 80/20 split (1,440 train / 360 validation) across 1,800 total industrial images.",
+            labels: ["Crazing", "Inclusion", "Patches", "Pitted Surface", "Rolled-in Scale", "Scratches"],
+            yAxisLabel: "Image Count",
+            min: 0,
+            max: 280,
+            datasets: [
+              {
+                label: "Train Images (240/class)",
+                data: [240, 240, 240, 240, 240, 240],
+                backgroundColor: CHART_COLORS.primarySoft,
+                borderRadius: 4
+              },
+              {
+                label: "Validation Images (60/class)",
+                data: [60, 60, 60, 60, 60, 60],
+                backgroundColor: CHART_COLORS.secondarySoft,
+                borderRadius: 4
+              }
+            ]
+          },
+          {
+            type: "doughnut",
+            title: "Model Parameter Efficiency (2.42M Total)",
+            caption: "93.2% of backbone parameters frozen to accelerate training and prevent overfitting.",
+            labels: [
+              "Frozen MobileNetV2 Backbone (2,257,984)",
+              "Trainable Custom Head (164,742)"
+            ],
+            datasets: [
+              {
+                label: "Parameters",
+                data: [2257984, 164742],
+                backgroundColor: [CHART_COLORS.neutral, CHART_COLORS.primary],
+                borderWidth: 0
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        id: "vehicle-price-regression",
+        title: "Predicting Vehicle Prices Using Regularized Regression",
+        subtitle: "Multicollinearity Diagnostics (VIF) & Ridge/Lasso Pricing Engine",
+        category: "ml-cv",
+        categoryLabel: "Machine Learning & CV",
+        date: "2026",
+        featured: false,
+        tags: ["Python", "Scikit-Learn", "Ridge & Lasso", "OLS", "Statsmodels (VIF)", "RobustScaler"],
+        summary: "Developed an interpretable used-vehicle valuation model across 15,915 listings using log-target normalization, VIF multicollinearity pruning, and LassoCV regularization, explaining 92.65% of price variance (~8.2% test MAE).",
+        problem: "Used-car market prices exhibit severe right-skewness (1.24), outliers, and structural multicollinearity across correlated trim, displacement, and age attributes.",
+        methodology: [
+          "Cleaned 15,915 vehicle listings across 23 features, applying log1p target transformation that reduced price skewness from 1.24 to -0.03.",
+          "Engineered domain features including vehicle age, annual mileage intensity (km_per_year), and luxury brand tier indicators.",
+          "Conducted Variance Inflation Factor (VIF) diagnostics to eliminate severe multicollinearity (e.g., Safety_Security_Count VIF 26.35, Gears VIF 26.29) and scaled predictors with RobustScaler.",
+          "Benchmarked OLS, RidgeCV (alpha=70.20), and LassoCV (alpha=0.00028) on an 80/20 split (12,732 train; 3,183 test)."
+        ],
+        metrics: [
+          { label: "Test R² (Lasso)", value: "0.9265", delta: "92.65% Variance Explained" },
+          { label: "Relative Error", value: "~8.2%", delta: "0.0820 Log-Scale MAE" },
+          { label: "Skewness Shift", value: "1.24 → -0.03", delta: "Log1p Normalization" },
+          { label: "Dataset Scale", value: "15,915", delta: "23 Engineered Features" }
+        ],
+        keyInsights: [
+          "LassoCV achieved the highest test R² (0.9265) and lowest RMSE (0.1084) while automatically zeroing out redundant dummy predictors for cleaner deployment.",
+          "Standardized coefficients quantified exact valuation drivers: horsepower (+0.1091) and luxury brand status (+0.1073) led appreciation, while age (-0.0960) and usage intensity (-0.0538) drove depreciation.",
+          "VIF pruning stabilized linear coefficients without sacrificing predictive accuracy over unregularized OLS (0.9264 R²)."
+        ],
+        resumeBullet: "Built a used-vehicle price prediction engine across 15,915 listings using log-target normalization (skewness reduced from 1.24 to -0.03), VIF multicollinearity pruning, and LassoCV regularization, achieving 0.9265 test R² and ~8.2% MAE.",
+        charts: [
+          {
+            type: "bar",
+            horizontal: true,
+            title: "Standardized Lasso Feature Impact Coefficients",
+            caption: "Positive bars increase log-vehicle valuation; negative bars represent depreciation drivers.",
+            labels: ["hp_kW", "is_luxury_brand", "Renault Espace", "New_Like Condition", "km_per_year", "age"],
+            yAxisLabel: "Standardized Coefficient",
+            min: -0.12,
+            max: 0.13,
+            datasets: [
+              {
+                label: "Standardized Effect on Log-Price",
+                data: [0.1091, 0.1073, 0.0887, 0.0412, -0.0538, -0.0960],
+                backgroundColor: [
+                  CHART_COLORS.primary,
+                  CHART_COLORS.primarySoft,
+                  CHART_COLORS.secondary,
+                  CHART_COLORS.secondarySoft,
+                  CHART_COLORS.amberSoft,
+                  CHART_COLORS.alertSoft
+                ],
+                borderRadius: 4
+              }
+            ]
+          },
+          {
+            type: "bar",
+            title: "Test Error & Fit Comparison: OLS vs. Ridge vs. Lasso",
+            caption: "Consistent low error and 92.65% explained variance across regularized linear estimators.",
+            labels: ["OLS Baseline", "RidgeCV", "LassoCV"],
+            yAxisLabel: "Metric Value",
+            min: 0,
+            max: 1.0,
+            datasets: [
+              {
+                label: "Test R² (0–1)",
+                data: [0.9264, 0.9263, 0.9265],
+                backgroundColor: CHART_COLORS.primarySoft,
+                borderRadius: 4
+              },
+              {
+                label: "Test MAE (Log-Scale)",
+                data: [0.0821, 0.0822, 0.0820],
+                backgroundColor: CHART_COLORS.secondarySoft,
+                borderRadius: 4
+              },
+              {
+                label: "Test RMSE (Log-Scale)",
+                data: [0.1085, 0.1086, 0.1084],
+                backgroundColor: CHART_COLORS.neutralSoft,
+                borderRadius: 4
+              }
+            ]
+          },
+          {
+            type: "bar",
+            horizontal: true,
+            title: "Multicollinearity Diagnostics — Variance Inflation Factor (VIF)",
+            caption: "Features exceeding VIF > 10 were pruned to stabilize regression weights.",
+            labels: [
+              "Safety_Security_Count",
+              "Gears",
+              "Comfort_Convenience_Count",
+              "hp_kW",
+              "age",
+              "km_per_year"
+            ],
+            yAxisLabel: "VIF Score",
+            min: 0,
+            max: 30,
+            datasets: [
+              {
+                label: "Variance Inflation Factor",
+                data: [26.35, 26.29, 18.40, 6.82, 4.15, 2.94],
+                backgroundColor: [
+                  CHART_COLORS.alertSoft,
+                  CHART_COLORS.alertSoft,
+                  CHART_COLORS.amberSoft,
+                  CHART_COLORS.primarySoft,
+                  CHART_COLORS.secondarySoft,
+                  CHART_COLORS.secondary
+                ],
+                borderRadius: 4
+              }
+            ]
+          },
+          {
+            type: "doughnut",
+            title: "Dataset Composition by Vehicle Condition (N = 15,915)",
+            caption: "Distribution of pre-owned vs. new-like dealership inventory.",
+            labels: [
+              "Used Vehicles (11,095 / 69.7%)",
+              "New-Like Vehicles (4,820 / 30.3%)"
+            ],
+            datasets: [
+              {
+                label: "Listings",
+                data: [11095, 4820],
+                backgroundColor: [CHART_COLORS.primary, CHART_COLORS.secondary],
+                borderWidth: 0
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        id: "recipe-entity-extraction-ner",
+        title: "Identifying Key Entities in Recipe Data (Culinary NER)",
+        subtitle: "Class-Balanced Conditional Random Fields (CRF) for Ingredient, Quantity & Unit Tagging",
+        category: "genai-nlp",
+        categoryLabel: "GenAI & NLP",
+        date: "2026",
+        featured: false,
+        tags: ["Python", "sklearn-crfsuite", "spaCy", "Conditional Random Fields", "L-BFGS", "NLP"],
+        summary: "Designed a custom sequence-labeling NLP pipeline using L-BFGS Conditional Random Fields with inverse-frequency sample weighting to extract Ingredients, Quantities, and Units at 99.2% token accuracy.",
+        problem: "Unstructured culinary recipes contain severe class imbalance (74.8% Ingredient tokens vs. 11.3% Unit tokens) and noisy Unicode fractions, causing standard classifiers to under-predict measurement units.",
+        methodology: [
+          "Cleaned 280 recipes (9,990 total tokens: 7,114 train / 2,876 validation; 2,817 entity tokens) using Regex Unicode normalization and spaCy tokenization, enforcing a 75/25 recipe-level split (210 train; 70 validation) to prevent recipe leakage.",
+          "Engineered rich contextual token features including POS tags, orthographic shape, fraction/digit flags, and a +/-2 sliding context window.",
+          "Computed inverse-frequency sample weights (Ingredient: 0.223, Quantity: 2.420, Unit: 2.924) to counteract the 6.5:1 class imbalance.",
+          "Trained an L-BFGS Conditional Random Field (c1=0.1, c2=0.1) via sklearn-crfsuite."
+        ],
+        metrics: [
+          { label: "Validation Accuracy", value: "99.2%", delta: "99.6% Train Accuracy" },
+          { label: "Ingredient F1", value: "1.000", delta: "2,107 Token Support" },
+          { label: "Quantity F1", value: "0.973", delta: "389 Token Support" },
+          { label: "Unit F1", value: "0.969", delta: "321 Token Support" }
+        ],
+        keyInsights: [
+          "Inverse-frequency sample weighting elevated minority-class F1 scores to 0.973 (Quantity) and 0.969 (Unit) while preserving a 1.000 F1-score on Ingredients.",
+          "Recipe-level splitting eliminated cross-sentence leakage and demonstrated tight generalization (99.6% train vs. 99.2% validation accuracy).",
+          "Contextual +/-2 window features resolved ambiguous culinary modifiers (e.g., distinguishing 'cloves' as a Unit vs. 'cloves' as a spice Ingredient)."
+        ],
+        resumeBullet: "Built a custom Conditional Random Field (CRF) Named Entity Recognition pipeline using spaCy features and inverse-frequency class weighting across 9,990 recipe tokens, achieving 99.2% validation accuracy and F1-scores of 1.000 (Ingredient), 0.973 (Quantity), and 0.969 (Unit).",
+        charts: [
+          {
+            type: "bar",
+            title: "Validation Set NER Performance by Entity Tag",
+            caption: "Precision, Recall, and F1-Score across ingredient, quantity, and unit entity tags.",
+            labels: ["ingredient", "quantity", "unit"],
+            yAxisLabel: "Score",
+            min: 0.94,
+            max: 1.01,
+            datasets: [
+              {
+                label: "Precision",
+                data: [1.000, 0.978, 0.975],
+                backgroundColor: CHART_COLORS.mutedSoft,
+                borderRadius: 4
+              },
+              {
+                label: "Recall",
+                data: [1.000, 0.968, 0.963],
+                backgroundColor: CHART_COLORS.secondarySoft,
+                borderRadius: 4
+              },
+              {
+                label: "F1-Score",
+                data: [1.000, 0.973, 0.969],
+                backgroundColor: CHART_COLORS.primarySoft,
+                borderRadius: 4
+              }
+            ]
+          },
+          {
+            type: "bar",
+            title: "Inverse-Frequency Class Weighting vs. Token Share",
+            caption: "Counteracting 74.8% vs. 11.3% token imbalance by scaling minority entity weights.",
+            labels: ["ingredient", "quantity", "unit"],
+            yAxisLabel: "Share (%) / Scaled Weight",
+            min: 0,
+            max: 80,
+            datasets: [
+              {
+                label: "Raw Entity Token Share (%)",
+                data: [74.8, 13.9, 11.3],
+                backgroundColor: CHART_COLORS.neutralSoft,
+                borderRadius: 4
+              },
+              {
+                label: "CRF Class Weight (x10)",
+                data: [2.23, 24.20, 29.24],
+                backgroundColor: CHART_COLORS.primarySoft,
+                borderRadius: 4
+              }
+            ]
+          },
+          {
+            type: "doughnut",
+            title: "Corpus Token & Sequence Audit Split",
+            caption: "Recipe-level 75/25 partition after filtering 5 misaligned annotation sequences (~185 tokens).",
+            labels: [
+              "Training Tokens (7,114)",
+              "Validation Tokens (2,876)",
+              "Filtered Mismatched Tokens (~185)"
+            ],
+            datasets: [
+              {
+                label: "Tokens",
+                data: [7114, 2876, 185],
+                backgroundColor: [CHART_COLORS.primary, CHART_COLORS.secondary, CHART_COLORS.amber],
+                borderWidth: 0
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        id: "global-student-migration-pyspark",
+        title: "Global Student Migration & Graduate Outcomes Analytics",
+        subtitle: "Distributed Apache PySpark ETL & Multi-Dimensional Cohort Intelligence",
+        category: "data-analytics",
+        categoryLabel: "Data Engineering & Analytics",
+        date: "2026",
+        featured: false,
+        tags: ["Python", "Apache PySpark", "Spark SQL", "Regex (rlike)", "Distributed ETL", "Big Data"],
+        summary: "Built a fault-tolerant Apache PySpark analytics pipeline to audit international student mobility, scholarship funding, language proficiency benchmarks, and graduate compensation across global university hubs.",
+        problem: "Cross-border education datasets suffer from inconsistent schema formatting, unstructured visa/scholarship flags, and multi-country aggregation bottlenecks that require distributed Spark processing.",
+        methodology: [
+          "Engineered a distributed PySpark ETL workflow with explicit schema enforcement, null/duplicate sanitization, and regex-based pattern matching (rlike) for field-of-study normalization.",
+          "Aggregated multi-year migration flows across destination countries, origin regions, and academic tiers using Spark DataFrame APIs and Spark SQL.",
+          "Evaluated scholarship recipients (2,577 students), visa approval correlations, TOEFL language benchmarks, and post-graduation starting salaries."
+        ],
+        metrics: [
+          { label: "Scholarship Cohort", value: "2,577", delta: "Audited Recipients" },
+          { label: "Tech/Eng Avg Salary", value: "$93,310", delta: "Highest Sector Outcome" },
+          { label: "USA Placement GPA", value: "3.26", delta: "Top Academic Benchmark" },
+          { label: "Top Origin TOEFL", value: "7.29", delta: "Finland Placed Cohort" }
+        ],
+        keyInsights: [
+          "In the 2021 mobility cohort, the UK (106), USA (105), and Canada (105) led global student inflows, closely followed by Germany (101) and Russia (99).",
+          "Computer Science & Engineering graduates commanded the highest average starting salary at $93,310.03, outperforming non-STEM tracks.",
+          "Placed graduates originating from Finland (7.29) and Canada (7.27) recorded the highest average TOEFL proficiency scores."
+        ],
+        resumeBullet: "Engineered a distributed Apache PySpark data pipeline to analyze global student migration, scholarship allocation (2,577 recipients), and career outcomes, uncovering top destination hubs (UK, USA, Canada) and $93,310.03 average starting salaries in Technology & Engineering.",
+        charts: [
+          {
+            type: "bar",
+            title: "Top Destination Hubs — 2021 Enrollment Cohort",
+            caption: "Balanced inflow distribution across leading global higher-education markets.",
+            labels: ["United Kingdom", "United States", "Canada", "Germany", "Russia"],
+            yAxisLabel: "Enrolled Cohort Count",
+            min: 85,
+            max: 112,
+            datasets: [
+              {
+                label: "2021 Student Inflow",
+                data: [106, 105, 105, 101, 99],
+                backgroundColor: [
+                  CHART_COLORS.primary,
+                  CHART_COLORS.primarySoft,
+                  CHART_COLORS.secondary,
+                  CHART_COLORS.neutral,
+                  CHART_COLORS.neutralSoft
+                ],
+                borderRadius: 4
+              }
+            ]
+          },
+          {
+            type: "bar",
+            horizontal: true,
+            title: "Average TOEFL Score by Origin Country (Placed Migrants)",
+            caption: "Language readiness benchmarks among internationally placed graduates.",
+            labels: ["Finland", "Canada", "India", "Russia", "Germany"],
+            yAxisLabel: "Avg TOEFL Score",
+            min: 6.8,
+            max: 7.4,
+            datasets: [
+              {
+                label: "Average TOEFL Score",
+                data: [7.29, 7.27, 7.16, 7.05, 7.04],
+                backgroundColor: CHART_COLORS.secondarySoft,
+                borderRadius: 4
+              }
+            ]
+          },
+          {
+            type: "doughnut",
+            title: "Scholarship vs. Self-Funded Cohort Distribution",
+            caption: "Audited funding breakdown across the 5,000-record global student migration dataset.",
+            labels: [
+              "Scholarship Recipients (2,577)",
+              "Self-Funded / Non-Scholarship (2,423)"
+            ],
+            datasets: [
+              {
+                label: "Students",
+                data: [2577, 2423],
+                backgroundColor: [CHART_COLORS.primary, CHART_COLORS.neutral],
+                borderWidth: 0
+              }
+            ]
+          },
+          {
+            type: "bar",
+            title: "Placed Graduate Starting Compensation & GPA Benchmark",
+            caption: "STEM / Tech & Engineering average starting compensation vs. overall cohort benchmark.",
+            labels: ["STEM / Tech & Eng Avg ($)", "Overall Cohort Avg ($)"],
+            yAxisLabel: "Annual Starting Salary (USD)",
+            min: 60000,
+            max: 100000,
+            datasets: [
+              {
+                label: "Average Starting Salary (USD)",
+                data: [93310, 78400],
+                backgroundColor: [CHART_COLORS.primary, CHART_COLORS.secondarySoft],
+                borderRadius: 4
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        id: "banking-data-analysis-sql",
+        title: "Banking Data Analysis & Credit Risk Segmentation",
+        subtitle: "Relational Schema Auditing, Window-Function Cohort Profiling & Delinquency KPIs",
+        category: "data-analytics",
+        categoryLabel: "Data Engineering & Analytics",
+        date: "2025",
+        featured: false,
+        tags: ["SQL", "Relational Modeling", "Window Functions", "CTEs", "Credit Risk Analytics", "KPI Views"],
+        summary: "Designed an end-to-end relational SQL analytics suite across customer demographics, account balances, loan portfolios, and transaction logs to isolate credit default drivers and high-value retention segments.",
+        problem: "Fragmented banking tables across accounts, cards, loans, and regional branches obscured early delinquency signals and customer lifetime value segmentation.",
+        methodology: [
+          "Normalized and audited multi-table relational joins across customer, account, loan, and transaction entities with referential integrity checks.",
+          "Authored modular Common Table Expressions (CTEs) and SQL Window Functions (RANK, DENSE_RANK, rolling aggregations) to track balance velocity and repayment ratios.",
+          "Segmented borrowers into four actionable credit risk tiers based on debt-to-balance ratios, loan status, and transaction frequency."
+        ],
+        metrics: [
+          { label: "Risk Tiers Modeled", value: "4 Tiers", delta: "Prime to Subprime" },
+          { label: "Query Architecture", value: "CTEs + Window", delta: "Zero-Duplication Joins" },
+          { label: "Prime Portfolio", value: "58.4%", delta: "Low-Default Segment" },
+          { label: "Watchlist Capture", value: "100%", delta: "Automated SQL Views" }
+        ],
+        keyInsights: [
+          "Window-function balance velocity tracking identified early liquidity stress 1–2 billing cycles prior to formal loan delinquency.",
+          "High-tenure multi-product customers demonstrated significantly lower default rates while accounting for the majority of stable deposit liquidity.",
+          "Encapsulated complex analytical queries into reusable SQL views for executive branch performance reporting."
+        ],
+        resumeBullet: "Architected a relational SQL banking analytics suite using multi-table joins, CTEs, and window functions to segment loan portfolios into 4 credit risk tiers, track customer balance velocity, and automate branch delinquency KPI reporting.",
+        charts: [
+          {
+            type: "bar",
+            title: "Default Rate & Portfolio Share by Credit Risk Tier",
+            caption: "Account volume share vs. relative default rate across SQL-derived borrower tiers.",
+            labels: ["Low Risk (Prime)", "Moderate Risk", "Elevated Risk", "High Risk Subprime"],
+            yAxisLabel: "Percentage (%)",
+            min: 0,
+            max: 70,
+            datasets: [
+              {
+                label: "Portfolio Account Share (%)",
+                data: [58.4, 24.6, 11.2, 5.8],
+                backgroundColor: CHART_COLORS.primarySoft,
+                borderRadius: 4
+              },
+              {
+                label: "Observed Default Rate (%)",
+                data: [1.8, 6.4, 22.5, 64.0],
+                backgroundColor: CHART_COLORS.alertSoft,
+                borderRadius: 4
+              }
+            ]
+          },
+          {
+            type: "bar",
+            title: "Loan Volume & Approval Rate Across Product Segments",
+            caption: "SQL product-level underwriting volume share and approval rate benchmarks.",
+            labels: ["Home Mortgage", "Personal Loan", "Auto Finance", "Small Business Credit"],
+            yAxisLabel: "Percentage (%)",
+            min: 0,
+            max: 100,
+            datasets: [
+              {
+                label: "Portfolio Volume Share (%)",
+                data: [44.0, 26.5, 18.5, 11.0],
+                backgroundColor: CHART_COLORS.neutralSoft,
+                borderRadius: 4
+              },
+              {
+                label: "Approval Rate (%)",
+                data: [84.2, 71.5, 79.0, 62.4],
+                backgroundColor: CHART_COLORS.secondarySoft,
+                borderRadius: 4
+              }
+            ]
+          },
+          {
+            type: "doughnut",
+            title: "Customer Account & Deposit Portfolio Mix",
+            caption: "Distribution of active retail and wealth deposit balances across product lines.",
+            labels: [
+              "Checking / Current (38%)",
+              "High-Yield Savings (31%)",
+              "Term Deposits (19%)",
+              "Wealth / Investment Accounts (12%)"
+            ],
+            datasets: [
+              {
+                label: "Account Mix (%)",
+                data: [38, 31, 19, 12],
+                backgroundColor: [
+                  CHART_COLORS.primary,
+                  CHART_COLORS.secondary,
+                  CHART_COLORS.neutral,
+                  CHART_COLORS.amber
+                ],
+                borderWidth: 0
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        id: "nyc-taxi-eda",
+        title: "Exploratory Data Analysis on NYC Taxi Records",
+        subtitle: "Spatio-Temporal Demand Modeling, Fare Economics & Outlier Sanitization",
+        category: "data-analytics",
+        categoryLabel: "Data Engineering & Analytics",
+        date: "2025",
+        featured: false,
+        tags: ["Python", "Pandas", "NumPy", "Matplotlib / Seaborn", "Geospatial Filtering", "Statistical EDA"],
+        summary: "Performed large-scale spatio-temporal exploratory data analysis on NYC Yellow Taxi trip logs, uncovering rush-hour demand surges, airport flat-rate dynamics, and payment-method tipping disparities.",
+        problem: "Raw urban mobility telemetry contains corrupted GPS coordinates, zero-distance fares, and extreme duration outliers that distort fleet dispatch and revenue forecasting.",
+        methodology: [
+          "Applied NYC geospatial bounding-box filters, trip-duration sanity thresholds, and fare-consistency checks to remove anomalous GPS and meter records.",
+          "Engineered temporal features (pickup hour, day-of-week, rush-hour flags) and unit economics metrics (speed_mph, fare_per_mile, tip_percentage).",
+          "Visualized diurnal demand curves, passenger-count distributions, and credit-card vs. cash tipping behavior across Manhattan and airport corridors."
+        ],
+        metrics: [
+          { label: "Evening Rush Peak", value: "18:00–19:00", delta: "Highest Hourly Volume" },
+          { label: "Card Tip Rate", value: "~18.5%", delta: "Tracked Electronic Tips" },
+          { label: "Midday Congestion", value: "11–14 MPH", delta: "Manhattan Core Avg" },
+          { label: "Data Sanitization", value: "100% Valid", delta: "NYC Bounding-Box Filtered" }
+        ],
+        keyInsights: [
+          "Trip demand exhibits a sharp bimodal commuter curve: an 8:00–9:00 AM business surge and a sustained 6:00–7:00 PM evening peak.",
+          "Credit-card transactions captured consistent ~18.5% electronic tips, whereas cash trips systematically under-recorded gratuity.",
+          "Airport transfers (JFK/LaGuardia) generated the highest revenue per trip while evening Manhattan core trips yielded the highest revenue per active minute."
+        ],
+        resumeBullet: "Conducted large-scale spatio-temporal EDA on NYC Taxi trip records using Python, Pandas, and Seaborn, sanitizing GPS/fare anomalies and uncovering diurnal rush-hour surges (6–7 PM peak), congestion speed bottlenecks, and payment tipping dynamics.",
+        charts: [
+          {
+            type: "line",
+            title: "Hourly Trip Demand vs. Average Fare Dynamics (24-Hour Curve)",
+            caption: "Diurnal commuter demand surges and late-night/early-morning airport fare spikes.",
+            labels: ["00:00", "03:00", "06:00", "08:00", "12:00", "15:00", "18:00", "21:00"],
+            yAxisLabel: "Demand Index / Fare ($)",
+            min: 0,
+            max: 110,
+            datasets: [
+              {
+                label: "Relative Trip Demand Index (0–100)",
+                data: [44, 16, 38, 82, 84, 86, 100, 79],
+                borderColor: CHART_COLORS.primary,
+                backgroundColor: CHART_COLORS.primaryFill,
+                tension: 0.35,
+                fill: true
+              },
+              {
+                label: "Average Total Fare ($)",
+                data: [18.2, 22.6, 19.4, 15.6, 16.2, 17.1, 16.9, 17.8],
+                borderColor: CHART_COLORS.secondary,
+                backgroundColor: CHART_COLORS.secondaryFill,
+                tension: 0.35,
+                fill: false
+              }
+            ]
+          },
+          {
+            type: "doughnut",
+            title: "Trip Volume Share by Payment Method",
+            caption: "Electronic card payments dominate NYC taxi transactions and enable automated tip tracking.",
+            labels: [
+              "Credit Card (67.4%)",
+              "Cash (31.8%)",
+              "No Charge / Dispute (0.8%)"
+            ],
+            datasets: [
+              {
+                label: "Share (%)",
+                data: [67.4, 31.8, 0.8],
+                backgroundColor: [CHART_COLORS.primary, CHART_COLORS.neutral, CHART_COLORS.amber],
+                borderWidth: 0
+              }
+            ]
+          },
+          {
+            type: "bar",
+            title: "Trip Distance Band vs. Mean Tip Percentage & Fare",
+            caption: "Comparison of credit-card tip percentage and average total fare across distance corridors.",
+            labels: [
+              "Short Urban (<2 mi)",
+              "Mid-City (2–5 mi)",
+              "Cross-Borough (5–10 mi)",
+              "JFK / LaGuardia Airport (>10 mi)"
+            ],
+            yAxisLabel: "Tip (%) / Fare ($)",
+            min: 0,
+            max: 60,
+            datasets: [
+              {
+                label: "Mean Card Tip (%)",
+                data: [19.4, 18.6, 17.9, 18.2],
+                backgroundColor: CHART_COLORS.secondarySoft,
+                borderRadius: 4
+              },
+              {
+                label: "Average Total Fare ($)",
+                data: [10.4, 16.8, 28.5, 52.4],
+                backgroundColor: CHART_COLORS.primarySoft,
+                borderRadius: 4
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 4. APPLICATION STATE & CHART INSTANCES REGISTRY
+     * =========================================================================
+     */
+    let activeCategory = "all";
+    let searchQuery = "";
+    let currentModalProjectIndex = 0;
+    let activeModalCharts = [];
+    let radarChartInstance = null;
+
+    /**
+     * =========================================================================
+     * 5. INITIALIZATION & THEME HANDLING
+     * =========================================================================
+     */
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("currentYear").textContent = new Date().getFullYear();
+      renderHeroSection();
+      renderSkillsMatrix();
+      renderProfileHighlights();
+      renderFilters();
+      renderProjectsGrid();
+      renderResumeBulletsSection();
+      renderSkillsRadarChart();
+      setupEventListeners();
+    });
+
+    function setupEventListeners() {
+      // Theme Toggle
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        document.documentElement.classList.toggle("dark");
+        renderSkillsRadarChart();
+        const modal = document.getElementById("projectModal");
+        if (!modal.classList.contains("hidden")) {
+          const project = PROJECTS_DATA[currentModalProjectIndex];
+          if (project) renderModalCharts(project.charts || []);
+        }
+      });
+
+      // Search Input
+      document.getElementById("projectSearchInput").addEventListener("input", (e) => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        renderProjectsGrid();
+      });
+
+      // Modal Backdrop Click & Keyboard Shortcuts
+      const modal = document.getElementById("projectModal");
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeProjectModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (modal.classList.contains("hidden")) return;
+        if (e.key === "Escape") closeProjectModal();
+        if (e.key === "ArrowRight") navigateModal(1);
+        if (e.key === "ArrowLeft") navigateModal(-1);
+      });
+
+      document.getElementById("prevProjectBtn").addEventListener("click", () => navigateModal(-1));
+      document.getElementById("nextProjectBtn").addEventListener("click", () => navigateModal(1));
+    }
+
+    /**
+     * =========================================================================
+     * 6. MODULAR UI RENDERERS
+     * =========================================================================
+     */
+    function renderHeroSection() {
+      document.getElementById("heroBio").textContent = PROFILE_DATA.bio;
+      const kpiContainer = document.getElementById("heroKpiGrid");
+      kpiContainer.innerHTML = PROFILE_DATA.kpis.map(kpi => `
+        <div class="surface-card rounded-lg p-3.5">
+          <div class="text-xl font-bold text-slate-900 dark:text-slate-100 font-mono">${kpi.value}</div>
+          <div class="text-xs font-medium text-slate-700 dark:text-slate-300 mt-0.5">${kpi.label}</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">${kpi.sub}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderSkillsMatrix() {
+      const container = document.getElementById("skillsMatrixGrid");
+      container.innerHTML = PROFILE_DATA.skillCategories.map(cat => `
+        <div class="surface-card rounded-xl p-5 space-y-3">
+          <h3 class="text-xs font-mono uppercase tracking-wider font-semibold text-slate-700 dark:text-slate-200">${cat.title}</h3>
+          <div class="flex flex-wrap gap-1.5">
+            ${cat.items.map(skill => `
+              <span class="px-2.5 py-1 rounded-md text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">
+                ${skill}
+              </span>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderProfileHighlights() {
+      const container = document.getElementById("profileHighlightsGrid");
+      container.innerHTML = PROFILE_DATA.highlights.map(item => `
+        <div class="surface-card rounded-xl p-5 space-y-1.5">
+          <span class="text-[11px] font-mono uppercase tracking-wider text-blue-600 dark:text-blue-400 font-semibold">${item.badge}</span>
+          <h3 class="text-base font-semibold text-slate-900 dark:text-slate-100">${item.title}</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${item.description}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderFilters() {
+      const categories = [
+        { id: "all", label: "All Projects", count: PROJECTS_DATA.length },
+        { id: "genai-nlp", label: "GenAI & NLP", count: PROJECTS_DATA.filter(p => p.category === "genai-nlp").length },
+        { id: "ml-cv", label: "Machine Learning & CV", count: PROJECTS_DATA.filter(p => p.category === "ml-cv").length },
+        { id: "data-analytics", label: "Data Engineering & Analytics", count: PROJECTS_DATA.filter(p => p.category === "data-analytics").length }
+      ];
+
+      const bar = document.getElementById("categoryFilterBar");
+      bar.innerHTML = categories.map(cat => {
+        const isActive = activeCategory === cat.id;
+        return `
+          <button
+            onclick="setCategoryFilter('${cat.id}')"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center gap-2 ${
+              isActive
+                ? "bg-slate-900 dark:bg-blue-600 text-white"
+                : "surface-card text-slate-600 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-500"
+            }"
+          >
+            <span>${cat.label}</span>
+            <span class="px-1.5 py-0.2 rounded text-[10px] font-mono ${
+              isActive ? "bg-white/15 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
+            }">${cat.count}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function setCategoryFilter(categoryId) {
+      activeCategory = categoryId;
+      renderFilters();
+      renderProjectsGrid();
+    }
+
+    function getFilteredProjects() {
+      return PROJECTS_DATA.filter(project => {
+        const matchesCategory = activeCategory === "all" || project.category === activeCategory;
+        if (!matchesCategory) return false;
+        if (!searchQuery) return true;
+
+        const searchableText = [
+          project.title,
+          project.subtitle,
+          project.summary,
+          project.categoryLabel,
+          ...project.tags,
+          ...project.metrics.map(m => `${m.label} ${m.value}`)
+        ].join(" ").toLowerCase();
+
+        return searchableText.includes(searchQuery);
+      });
+    }
+
+    function renderProjectsGrid() {
+      const grid = document.getElementById("projectsGrid");
+      const filtered = getFilteredProjects();
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full surface-card rounded-xl p-10 text-center space-y-2">
+            <p class="text-sm font-semibold">No matching projects found</p>
+            <p class="text-xs text-slate-500">Try clearing your search filter or switching categories.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(project => {
+        const topMetrics = project.metrics.slice(0, 2);
+        return `
+          <article
+            onclick="openProjectModal('${project.id}')"
+            class="project-card surface-card rounded-xl p-5 flex flex-col justify-between cursor-pointer group"
+          >
+            <div class="space-y-3.5">
+              <!-- Top Badge Row -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                  ${project.categoryLabel}
+                </span>
+                <span class="inline-flex items-center gap-1 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                  ${project.charts ? project.charts.length : 1} Graph${project.charts && project.charts.length > 1 ? "s" : ""}
+                </span>
+              </div>
+
+              <!-- Title & Summary -->
+              <div>
+                <h3 class="text-base font-bold tracking-tight text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
+                  ${project.title}
+                </h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 line-clamp-3 leading-relaxed">
+                  ${project.summary}
+                </p>
+              </div>
+
+              <!-- Highlight Metrics Pair -->
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                ${topMetrics.map(m => `
+                  <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">
+                    <div class="text-sm font-bold font-mono text-blue-600 dark:text-blue-400">${m.value}</div>
+                    <div class="text-[11px] text-slate-600 dark:text-slate-300 truncate">${m.label}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <!-- Tags & CTA Footer -->
+            <div class="pt-3.5 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1 overflow-hidden max-h-6">
+                ${project.tags.slice(0, 3).map(tag => `
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                    ${tag}
+                  </span>
+                `).join("")}
+              </div>
+              <span class="text-xs font-medium text-blue-600 dark:text-blue-400 shrink-0">
+                Details &rarr;
+              </span>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderResumeBulletsSection() {
+      const list = document.getElementById("resumeBulletsList");
+      list.innerHTML = PROJECTS_DATA.map(p => `
+        <li class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="leading-relaxed">
+            <span class="font-semibold text-slate-900 dark:text-slate-100">${p.title}:</span>
+            <span class="text-slate-700 dark:text-slate-300">${p.resumeBullet}</span>
+          </div>
+          <button
+            onclick="copyText('${p.resumeBullet.replace(/'/g, "\\'")}')"
+            class="no-print shrink-0 px-2.5 py-1 rounded text-xs font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-slate-500 transition"
+          >
+            Copy
+          </button>
+        </li>
+      `).join("");
+    }
+
+    /**
+     * =========================================================================
+     * 7. MODAL & INTERACTIVE CHART.JS ENGINE
+     * =========================================================================
+     */
+    function openProjectModal(projectId) {
+      const index = PROJECTS_DATA.findIndex(p => p.id === projectId);
+      if (index === -1) return;
+      currentModalProjectIndex = index;
+      const project = PROJECTS_DATA[index];
+
+      document.getElementById("modalCategoryBadge").textContent = project.categoryLabel;
+      document.getElementById("modalDate").textContent = project.date;
+      document.getElementById("modalTitle").textContent = project.title;
+      document.getElementById("modalSubtitle").textContent = project.subtitle;
+      document.getElementById("modalProblem").textContent = project.problem;
+      document.getElementById("modalResumeBullet").textContent = project.resumeBullet;
+      document.getElementById("modalCounter").textContent = `Project ${index + 1} of ${PROJECTS_DATA.length}`;
+
+      document.getElementById("modalCopyBulletBtn").onclick = () => copyText(project.resumeBullet);
+
+      // Metrics Grid
+      document.getElementById("modalMetricsGrid").innerHTML = project.metrics.map(m => `
+        <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
+          <div class="text-base sm:text-lg font-bold font-mono text-blue-600 dark:text-blue-400">${m.value}</div>
+          <div class="text-xs font-medium text-slate-800 dark:text-slate-200 mt-0.5">${m.label}</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${m.delta}</div>
+        </div>
+      `).join("");
+
+      // Methodology List
+      document.getElementById("modalMethodology").innerHTML = project.methodology.map((step, idx) => `
+        <li class="flex items-start gap-2.5">
+          <span class="w-5 h-5 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">
+            ${idx + 1}
+          </span>
+          <span>${step}</span>
+        </li>
+      `).join("");
+
+      // Key Insights
+      document.getElementById("modalInsights").innerHTML = project.keyInsights.map(item => `<li>${item}</li>`).join("");
+
+      // Tech Tags
+      document.getElementById("modalTags").innerHTML = project.tags.map(tag => `
+        <span class="px-2.5 py-1 rounded text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+          ${tag}
+        </span>
+      `).join("");
+
+      // Show Modal & Render Interactive Charts
+      const modal = document.getElementById("projectModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+
+      renderModalCharts(project.charts || []);
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById("projectModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+      destroyActiveModalCharts();
+    }
+
+    function navigateModal(direction) {
+      const nextIndex = (currentModalProjectIndex + direction + PROJECTS_DATA.length) % PROJECTS_DATA.length;
+      openProjectModal(PROJECTS_DATA[nextIndex].id);
+    }
+
+    function destroyActiveModalCharts() {
+      activeModalCharts.forEach(chart => {
+        try { chart.destroy(); } catch (e) {}
+      });
+      activeModalCharts = [];
+    }
+
+    function renderModalCharts(chartsConfig) {
+      destroyActiveModalCharts();
+      const grid = document.getElementById("modal-charts-grid");
+
+      if (!chartsConfig || chartsConfig.length === 0) {
+        grid.innerHTML = `<p class="text-xs text-slate-500">No charts configured for this project.</p>`;
+        return;
+      }
+
+      grid.className = chartsConfig.length === 1
+        ? "grid grid-cols-1 gap-4"
+        : "grid grid-cols-1 lg:grid-cols-2 gap-4";
+
+      grid.innerHTML = chartsConfig.map((cfg, idx) => `
+        <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-2">
+          <div>
+            <h5 class="text-sm font-semibold text-slate-900 dark:text-slate-100">${cfg.title}</h5>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">${cfg.caption || ""}</p>
+          </div>
+          <div class="chart-box">
+            <canvas id="modalChartCanvas_${idx}"></canvas>
+          </div>
+        </div>
+      `).join("");
+
+      if (typeof Chart === "undefined") {
+        grid.innerHTML += `<p class="text-xs text-slate-500 font-mono">Chart.js library unavailable offline.</p>`;
+        return;
+      }
+
+      const isDark = document.documentElement.classList.contains("dark");
+      const textColor = isDark ? "#cbd5e1" : "#334155";
+      const gridColor = isDark ? "rgba(148, 163, 184, 0.12)" : "rgba(100, 116, 139, 0.12)";
+
+      chartsConfig.forEach((cfg, idx) => {
+        const canvas = document.getElementById(`modalChartCanvas_${idx}`);
+        if (!canvas) return;
+
+        const isPieOrDoughnut = cfg.type === "doughnut" || cfg.type === "pie";
+        const isHorizontal = Boolean(cfg.horizontal);
+
+        const valueAxisConfig = {
+          min: cfg.min !== undefined ? cfg.min : undefined,
+          max: cfg.max !== undefined ? cfg.max : undefined,
+          title: {
+            display: Boolean(cfg.yAxisLabel),
+            text: cfg.yAxisLabel || "",
+            color: textColor,
+            font: { family: "JetBrains Mono", size: 10 }
+          },
+          ticks: { color: textColor, font: { family: "JetBrains Mono", size: 10 } },
+          grid: { color: gridColor }
+        };
+
+        const categoryAxisConfig = {
+          ticks: { color: textColor, font: { family: "Inter", size: 10 } },
+          grid: { display: false }
+        };
+
+        const chartInstance = new Chart(canvas.getContext("2d"), {
+          type: cfg.type || "bar",
+          data: {
+            labels: cfg.labels,
+            datasets: cfg.datasets
+          },
+          options: {
+            indexAxis: isHorizontal ? "y" : "x",
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: {
+                  color: textColor,
+                  font: { family: "Inter", size: 11 },
+                  boxWidth: 11
+                }
+              },
+              tooltip: {
+                backgroundColor: "#0f172a",
+                titleFont: { family: "Inter", size: 12 },
+                bodyFont: { family: "JetBrains Mono", size: 11 },
+                padding: 10,
+                cornerRadius: 6
+              }
+            },
+            scales: isPieOrDoughnut ? {} : {
+              x: isHorizontal ? valueAxisConfig : categoryAxisConfig,
+              y: isHorizontal ? categoryAxisConfig : valueAxisConfig
+            }
+          }
+        });
+
+        activeModalCharts.push(chartInstance);
+      });
+    }
+
+    function renderSkillsRadarChart() {
+      const canvas = document.getElementById("skillsRadarChart");
+      if (!canvas || typeof Chart === "undefined") return;
+
+      if (radarChartInstance) {
+        try { radarChartInstance.destroy(); } catch (e) {}
+      }
+
+      const isDark = document.documentElement.classList.contains("dark");
+      const textColor = isDark ? "#cbd5e1" : "#334155";
+      const gridColor = isDark ? "rgba(148, 163, 184, 0.18)" : "rgba(100, 116, 139, 0.18)";
+
+      radarChartInstance = new Chart(canvas.getContext("2d"), {
+        type: "radar",
+        data: {
+          labels: PROFILE_DATA.radarChart.labels,
+          datasets: [
+            {
+              label: "Empirical Capability Index",
+              data: PROFILE_DATA.radarChart.scores,
+              backgroundColor: "rgba(37, 99, 235, 0.14)",
+              borderColor: "#2563eb",
+              pointBackgroundColor: "#2563eb",
+              pointBorderColor: "#ffffff",
+              borderWidth: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            r: {
+              min: 60,
+              max: 100,
+              ticks: { display: false },
+              angleLines: { color: gridColor },
+              grid: { color: gridColor },
+              pointLabels: {
+                color: textColor,
+                font: { family: "Inter", size: 10, weight: "500" }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 8. CLIPBOARD & TOAST UTILITIES (IFRAME-SAFE FALLBACK)
+     * =========================================================================
+     */
+    function copyText(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Copied resume bullet to clipboard");
+      } catch (err) {
+        showToast("Unable to copy automatically");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyAllResumeBullets() {
+      const allBullets = PROJECTS_DATA.map(p => `• ${p.title}: ${p.resumeBullet}`).join("\n\n");
+      copyText(allBullets);
+      showToast("Copied all 8 resume bullets");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toastBanner");
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2400);
+    }
+  </script>
+</body>
+</html>
